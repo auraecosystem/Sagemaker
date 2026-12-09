@@ -1,0 +1,8 @@
+[
+    {
+        "AllowedHeaders": ["*"],
+        "ExposeHeaders": ["Etag"],
+        "AllowedMethods": ["PUT", "POST"],
+        "AllowedOrigins": ['https://*.sagemaker.aws'],
+    }
+]
