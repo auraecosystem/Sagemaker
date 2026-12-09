@@ -11,14 +11,14 @@ Deploys a SageMaker Marketplace model package behind a GPU-backed real-time endp
 
 ## Configure and deploy
 
-```bash
+~~~bash
 export AWS_REGION=us-east-1
 export SAGEMAKER_EXECUTION_ROLE_ARN=arn:aws:iam::123456789012:role/SageMakerExecutionRole
 export MODEL_PACKAGE_ARN=arn:aws:sagemaker:us-east-1:123456789012:model-package/example/1
 
 python -m inference_endpoint.deploy --endpoint-name lmlm-stt-realtime --dry-run
 python -m inference_endpoint.deploy --endpoint-name lmlm-stt-realtime
-```
+~~~
 
 Use --no-wait to return after endpoint creation. By default, the command waits for the endpoint to reach InService.
 
@@ -40,6 +40,17 @@ The model is created with EnableNetworkIsolation=True. The model container canno
 - --dry-run prints the AWS request payloads without provisioning resources.
 - Provisioning incurs AWS charges once capacity is allocated.
 
-## Local LMLM checkpoints
+## Native LMLM checkpoints
 
-A local LMLM checkpoint is not a Marketplace ModelPackageName. It requires a compatible SageMaker inference container, model artifacts in S3, and a separate CreateModel path using ModelDataUrl or ModelDataSource. Keep those package types distinct in the model registry.
+Native LMLM artifacts use a separate deployment path; they are not Marketplace ModelPackageName values. Package the checkpoint and matching architecture/configuration/tokenizer/vocabulary assets into an immutable .tar.gz artifact in S3, and provide a compatible LMLM inference image in ECR.
+
+See [NATIVE_LMLM.md](NATIVE_LMLM.md) for the artifact contract, IAM requirements, and deployment commands. Deploy with:
+
+~~~bash
+export LMLM_MODEL_ARTIFACT_S3_URI=s3://lmlm-models/releases/lmlm-v0.1.0-build123.tar.gz
+export LMLM_INFERENCE_IMAGE_URI=123456789012.dkr.ecr.us-east-1.amazonaws.com/lmlm-inference:0.1.0
+python -m inference_endpoint.native --endpoint-name lmlm-native-v0-1 --dry-run
+python -m inference_endpoint.native --endpoint-name lmlm-native-v0-1
+~~~
+
+The inference image must implement the SageMaker inference container contract and load the actual LMLM checkpoint format. This repository does not assume a framework or invent model-specific deserialization logic.
