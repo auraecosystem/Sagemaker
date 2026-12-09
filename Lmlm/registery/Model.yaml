@@ -1,0 +1,36 @@
+registry:
+  name: LMLM
+  version: "1.0"
+  auto_discovery: true
+  auto_registration: true
+
+models:
+  - id: lmlm-core
+    name: LMLM Core
+    modality: text
+    framework: pytorch
+    deployment: gpu
+
+  - id: lmlm-vision
+    name: LMLM Vision
+    modality: vision
+    framework: pytorch
+    deployment: gpu
+
+  - id: lmlm-audio
+    name: LMLM Audio
+    modality: audio
+    framework: pytorch
+    deployment: gpu
+
+  - id: lmlm-stt
+    name: LMLM Speech Recognition
+    modality: speech
+    framework: pytorch
+    deployment: realtime
+
+  - id: lmlm-embedding
+    name: LMLM Embeddings
+    modality: embedding
+    framework: onnx
+    deployment: gpu
