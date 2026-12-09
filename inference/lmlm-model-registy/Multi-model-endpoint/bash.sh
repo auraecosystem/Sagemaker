@@ -4,4 +4,4 @@ export MODEL_PACKAGE_ARN="YOUR_MODEL_PACKAGE_ARN"
 
 python -m inference_endpoint.deploy \
   --endpoint-name lmlm-stt-realtime \
-  --
+  
